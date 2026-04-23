@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SheetBoard turns Google Sheets into real-time dashboards. No code. No CSVs. Just a link." />
+  <title>SheetBoard — Turn Google Sheets into Real-Time Dashboards</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="assets/favicon.svg" />
+  <link rel="mask-icon" href="assets/favicon.svg" color="#6366f1" />
+  <meta name="theme-color" content="#6366f1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Loading -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__logo">
+      <span class="preloader__spark"></span>
+      <span class="preloader__spark"></span>
+      <span class="preloader__spark"></span>
+    </div>
+    <p class="preloader__label">SheetBoard</p>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#" class="brand" aria-label="SheetBoard home">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__mark-bar"></span>
+          <span class="brand__mark-bar"></span>
+          <span class="brand__mark-bar"></span>
+        </span>
+        <span class="brand__name">SheetBoard</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#usecases">Use cases</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="http://localhost/sheetdemo/admin/index.php" class="btn btn--ghost hide-sm" data-auth-redirect>Sign in</a>
+        <a href="http://localhost/sheetdemo/admin/index.php" class="btn btn--primary" data-auth-redirect>Start Free</a>
+        <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__blob hero__blob--1"></div>
+        <div class="hero__blob hero__blob--2"></div>
+        <div class="hero__blob hero__blob--3"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="pill">
+            <span class="pill__dot"></span>
+            Now live · Google Sheets → Dashboards in 30s
+          </span>
+          <h1 class="hero__title">
+            Turn Google Sheets into
+            <span class="grad-text">Real-Time Dashboards</span>
+            Instantly
+          </h1>
+          <p class="hero__sub">
+            Paste a Sheet link, pick columns, and publish a shareable, auto-refreshing
+            dashboard. No plugins, no CSV exports, no code — your spreadsheet becomes
+            a live product.
+          </p>
+
+          <div class="hero__cta">
+            <a href="http://localhost/sheetdemo/admin/index.php" class="btn btn--primary btn--lg" data-auth-redirect>
+              Start Free
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="http://localhost/sheetdemo/admin/index.php" class="btn btn--ghost btn--lg" data-auth-redirect>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              View Live Demo
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="avatars" aria-hidden="true">
+              <span class="avatars__a" style="--i:1">JN</span>
+              <span class="avatars__a" style="--i:2">KR</span>
+              <span class="avatars__a" style="--i:3">MA</span>
+              <span class="avatars__a" style="--i:4">SL</span>
+            </div>
+            <div class="hero__meta-text">
+              <div class="stars" aria-label="4.9 rating">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              </div>
+              <span>Loved by <b>10,000+</b> teams · 4.9/5 on G2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__preview reveal" data-delay="120">
+          <div class="mockup">
+            <div class="mockup__chrome">
+              <span></span><span></span><span></span>
+              <div class="mockup__url">sheetboard.app / sales-q3</div>
+            </div>
+            <div class="mockup__body">
+              <div class="mockup__stats">
+                <div class="stat">
+                  <div class="stat__label">Revenue</div>
+                  <div class="stat__value">$128.4K</div>
+                  <div class="stat__delta stat__delta--up">+12.4%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Orders</div>
+                  <div class="stat__value" data-counter="2845">0</div>
+                  <div class="stat__delta stat__delta--up">+8.1%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Active Users</div>
+                  <div class="stat__value" data-counter="1293">0</div>
+                  <div class="stat__delta stat__delta--down">-1.2%</div>
+                </div>
+              </div>
+
+              <div class="mockup__chart">
+                <div class="chart">
+                  <div class="chart__head">
+                    <div>
+                      <div class="chart__title">Weekly performance</div>
+                      <div class="chart__sub">Synced from <b>Sales-Q3.xlsx</b> · live</div>
+                    </div>
+                    <span class="live-dot"><i></i> LIVE</span>
+                  </div>
+                  <div class="chart__bars">
+                    <div class="bar" style="--h: 48%"></div>
+                    <div class="bar" style="--h: 72%"></div>
+                    <div class="bar" style="--h: 38%"></div>
+                    <div class="bar" style="--h: 88%"></div>
+                    <div class="bar" style="--h: 62%"></div>
+                    <div class="bar" style="--h: 94%"></div>
+                    <div class="bar" style="--h: 70%"></div>
+                  </div>
+                  <div class="chart__axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floater floater--1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div>
+              <b>Synced</b>
+              <span>2 seconds ago</span>
+            </div>
+          </div>
+
+          <div class="floater floater--2">
+            <div class="floater__ring"></div>
+            <div>
+              <b>+24%</b>
+              <span>this week</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust">
+      <div class="container">
+        <p class="trust__label reveal">Trusted by 10,000+ teams worldwide</p>
+        <div class="logos reveal">
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.2l7.5 3.75L12 11.7 4.5 7.95 12 4.2z"/></svg><span>NorthPeak</span></div>
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg><span>Orbital</span></div>
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l9-9 9 9-9 9z"/></svg><span>Prisma</span></div>
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/></svg><span>Quadrant</span></div>
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 20H2z"/></svg><span>Apex</span></div>
+          <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v4a6 6 0 01-12 0V2zm0 20h12v-4a6 6 0 00-12 0v4z"/></svg><span>Hourglass</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section section--alt" id="problem">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">The problem</span>
+          <h2>Spreadsheets are where insight goes to die.</h2>
+          <p>Your data is already in Google Sheets. The hard part is turning it into something
+             a team can actually look at — on Monday morning, before their coffee is cold.</p>
+        </div>
+
+        <div class="problems">
+          <div class="problem reveal">
+            <div class="problem__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3>Manual reporting, every week</h3>
+            <p>Copy, paste, reformat, screenshot, Slack. Rinse on Monday. Burn out by Friday.</p>
+          </div>
+          <div class="problem reveal" data-delay="80">
+            <div class="problem__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Numbers that are always stale</h3>
+            <p>By the time the deck is done, the data has already moved. Decisions get made on yesterday.</p>
+          </div>
+          <div class="problem reveal" data-delay="160">
+            <div class="problem__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            </div>
+            <h3>BI tools are overkill</h3>
+            <p>Six-figure licenses, onboarding decks, SQL. For a dashboard you just want to share.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="section" id="solution">
+      <div class="container solution">
+        <div class="solution__media reveal">
+          <div class="solution__card">
+            <div class="solution__row">
+              <div class="solution__sheet">
+                <div class="solution__sheet-head">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+                  <span>Sales Q3</span>
+                </div>
+                <div class="grid-cells">
+                  <span>Region</span><span>Revenue</span><span>Δ</span>
+                  <span>EU</span><span>$48K</span><span>+12%</span>
+                  <span>US</span><span>$62K</span><span>+8%</span>
+                  <span>APAC</span><span>$28K</span><span>+22%</span>
+                </div>
+              </div>
+
+              <div class="solution__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </div>
+
+              <div class="solution__dash">
+                <div class="solution__sheet-head">
+                  <div class="live-dot"><i></i> live</div>
+                  <span>Dashboard</span>
+                </div>
+                <div class="solution__bars">
+                  <div style="--h:40%"></div>
+                  <div style="--h:65%"></div>
+                  <div style="--h:82%"></div>
+                  <div style="--h:50%"></div>
+                </div>
+                <div class="solution__meta">Auto-refresh · 10s</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="solution__copy reveal" data-delay="120">
+          <span class="eyebrow">The fix</span>
+          <h2>Your sheet <em>is</em> the database. We just give it a face.</h2>
+          <p>Drop in a Google Sheet link. SheetBoard reads your columns, generates stat cards,
+             tables and charts, and gives you a shareable URL. When the sheet changes, the
+             dashboard changes — automatically.</p>
+
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Real-time sync — under 10 seconds, no page reload</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Smart formatting for numbers, bytes and dates</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Public share links — no login required for viewers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section--alt" id="features">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Everything you need to publish a dashboard.</h2>
+          <p>A thoughtful, opinionated toolkit. We kept what matters and cut the rest.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <div class="feature__icon feature__icon--indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+            </div>
+            <h3>Live Google Sheets Sync</h3>
+            <p>Every 10 seconds, your dashboard quietly checks for changes. Edit a cell, see it appear.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="60">
+            <div class="feature__icon feature__icon--cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>No Coding Required</h3>
+            <p>Paste a link. Tick columns. Hit save. Your PM will ship this before their first sprint ends.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="120">
+            <div class="feature__icon feature__icon--pink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <h3>Shareable Dashboards</h3>
+            <p>A clean, brandable URL per dashboard. Viewers don't need accounts — just the link.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon feature__icon--violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-5"/></svg>
+            </div>
+            <h3>Smart Analytics</h3>
+            <p>We auto-detect numeric columns and spin up the right chart — bar, pie, or sparkline.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="60">
+            <div class="feature__icon feature__icon--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </div>
+            <h3>Customizable Views</h3>
+            <p>Pick columns, reorder them, hide what's noise. Save the layout per dashboard.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="120">
+            <div class="feature__icon feature__icon--green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Fast &amp; Secure</h3>
+            <p>Edge-cached reads, rate-limited writes. HTTPS end-to-end. Your data stays your data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From sheet to dashboard in four moves.</h2>
+          <p>If you can share a Google Doc, you can publish a SheetBoard.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step__num">01</div>
+            <h3>Paste your Google Sheet link</h3>
+            <p>Any public sheet works. We read it through a lightweight proxy — no OAuth dance, no downloads.</p>
+          </div>
+          <div class="step reveal" data-delay="80">
+            <div class="step__num">02</div>
+            <h3>Pick the columns that matter</h3>
+            <p>Tick the fields you want to show. Choose a label column and a value column for your chart.</p>
+          </div>
+          <div class="step reveal" data-delay="160">
+            <div class="step__num">03</div>
+            <h3>Dashboard auto-generated</h3>
+            <p>Stat cards, a paginated table, a chart, smart formatting. All rendered server-side-fast.</p>
+          </div>
+          <div class="step reveal" data-delay="240">
+            <div class="step__num">04</div>
+            <h3>Share the link</h3>
+            <p>Send it to your team, embed it on Notion, or drop it in the stand-up doc. It updates itself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="section section--alt" id="demo">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Live preview</span>
+          <h2>Hover the dashboard. It's alive.</h2>
+          <p>A real slice of the product. Switch tabs, watch bars respond, feel the surface.</p>
+        </div>
+
+        <div class="demo reveal">
+          <div class="demo__chrome">
+            <span></span><span></span><span></span>
+            <div class="demo__url">sheetboard.app / marketing-pulse</div>
+            <div class="demo__tabs">
+              <button class="demo__tab is-active" data-tab="overview">Overview</button>
+              <button class="demo__tab" data-tab="channels">Channels</button>
+              <button class="demo__tab" data-tab="funnels">Funnels</button>
+            </div>
+          </div>
+
+          <div class="demo__body">
+            <div class="demo__panel is-active" data-panel="overview">
+              <div class="kpis">
+                <div class="kpi"><span>Impressions</span><b data-counter="184200">0</b><em class="up">+14%</em></div>
+                <div class="kpi"><span>Clicks</span><b data-counter="12840">0</b><em class="up">+9%</em></div>
+                <div class="kpi"><span>CTR</span><b>6.97%</b><em class="up">+0.4%</em></div>
+                <div class="kpi"><span>CPA</span><b>$4.12</b><em class="down">-8%</em></div>
+              </div>
+              <div class="demo__chart">
+                <div class="chart">
+                  <div class="chart__head"><div class="chart__title">Impressions × Clicks</div><span class="live-dot"><i></i> LIVE</span></div>
+                  <div class="chart__bars">
+                    <div class="bar" style="--h: 42%"></div>
+                    <div class="bar" style="--h: 68%"></div>
+                    <div class="bar" style="--h: 50%"></div>
+                    <div class="bar" style="--h: 92%"></div>
+                    <div class="bar" style="--h: 60%"></div>
+                    <div class="bar" style="--h: 82%"></div>
+                    <div class="bar" style="--h: 74%"></div>
+                    <div class="bar" style="--h: 58%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo__panel" data-panel="channels">
+              <div class="kpis">
+                <div class="kpi"><span>Paid Search</span><b>$2,480</b><em class="up">+11%</em></div>
+                <div class="kpi"><span>Organic</span><b>$3,120</b><em class="up">+6%</em></div>
+                <div class="kpi"><span>Email</span><b>$1,040</b><em class="down">-3%</em></div>
+                <div class="kpi"><span>Referral</span><b>$860</b><em class="up">+18%</em></div>
+              </div>
+              <div class="demo__chart">
+                <div class="chart">
+                  <div class="chart__head"><div class="chart__title">Spend by channel</div></div>
+                  <div class="chart__bars">
+                    <div class="bar" style="--h: 60%"></div>
+                    <div class="bar" style="--h: 88%"></div>
+                    <div class="bar" style="--h: 32%"></div>
+                    <div class="bar" style="--h: 48%"></div>
+                    <div class="bar" style="--h: 76%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo__panel" data-panel="funnels">
+              <div class="kpis">
+                <div class="kpi"><span>Visits</span><b data-counter="54000">0</b><em class="up">+22%</em></div>
+                <div class="kpi"><span>Signups</span><b data-counter="3420">0</b><em class="up">+14%</em></div>
+                <div class="kpi"><span>Activations</span><b data-counter="1890">0</b><em class="up">+6%</em></div>
+                <div class="kpi"><span>Paid</span><b data-counter="412">0</b><em class="up">+19%</em></div>
+              </div>
+              <div class="demo__chart">
+                <div class="chart">
+                  <div class="chart__head"><div class="chart__title">Funnel throughput</div></div>
+                  <div class="chart__bars">
+                    <div class="bar" style="--h: 95%"></div>
+                    <div class="bar" style="--h: 62%"></div>
+                    <div class="bar" style="--h: 38%"></div>
+                    <div class="bar" style="--h: 14%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="section" id="usecases">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Use cases</span>
+          <h2>One tool. Every team.</h2>
+          <p>Marketing runs their pulse. Sales runs their pipeline. HR runs their headcount. Same SheetBoard.</p>
+        </div>
+
+        <div class="cases">
+          <div class="case reveal">
+            <div class="case__icon">📈</div>
+            <h3>Marketing teams</h3>
+            <p>Campaign spend, CTR, CPA — in one place, refreshing on its own.</p>
+          </div>
+          <div class="case reveal" data-delay="60">
+            <div class="case__icon">💼</div>
+            <h3>Sales tracking</h3>
+            <p>Weekly pipeline, quota attainment, rep leaderboards — straight from the CRM export.</p>
+          </div>
+          <div class="case reveal" data-delay="120">
+            <div class="case__icon">👥</div>
+            <h3>HR analytics</h3>
+            <p>Headcount, attrition, open reqs — beautiful without a BI team.</p>
+          </div>
+          <div class="case reveal" data-delay="180">
+            <div class="case__icon">🚀</div>
+            <h3>Startups</h3>
+            <p>The classic metrics sheet, but as a dashboard you'd actually put on the wall.</p>
+          </div>
+          <div class="case reveal" data-delay="240">
+            <div class="case__icon">🎯</div>
+            <h3>Agencies</h3>
+            <p>White-label a client dashboard in ten minutes. Bill for the other three hours anyway.</p>
+          </div>
+          <div class="case reveal" data-delay="300">
+            <div class="case__icon">🔬</div>
+            <h3>Ops &amp; analytics</h3>
+            <p>Move the weekly ops review out of decks and into a living, shareable page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVANCED -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Advanced</span>
+          <h2>For when the basics aren't enough.</h2>
+        </div>
+
+        <div class="advanced">
+          <div class="adv reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+            <div>
+              <h3>Auto refresh</h3>
+              <p>Pick a cadence — 10s, 1m, 5m. Or pause and refresh on demand.</p>
+            </div>
+          </div>
+          <div class="adv reveal" data-delay="80">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-5"/></svg>
+            <div>
+              <h3>Chart generation</h3>
+              <p>Bar, pie, sparkline. Auto-detected from your column types — override anytime.</p>
+            </div>
+          </div>
+          <div class="adv reveal" data-delay="160">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <div>
+              <h3>Data filtering</h3>
+              <p>Search, filter, sort, paginate. All client-side, debounced, instant.</p>
+            </div>
+          </div>
+          <div class="adv reveal" data-delay="240">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <div>
+              <h3>Multi-dashboard support</h3>
+              <p>Spin up as many dashboards as you like — each with its own URL and settings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>Simple, honest pricing.</h2>
+          <p>Start free. Upgrade the day the whole team starts checking your dashboard.</p>
+        </div>
+
+        <div class="plans">
+          <div class="plan reveal">
+            <div class="plan__head">
+              <h3>Free</h3>
+              <p>For side projects and solo builders.</p>
+            </div>
+            <div class="plan__price"><span>$0</span><em>/ forever</em></div>
+            <ul class="plan__list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>2 dashboards</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>60s refresh interval</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Public share URL</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Community support</li>
+            </ul>
+            <a href="#cta" class="btn btn--ghost btn--block">Get started</a>
+          </div>
+
+          <div class="plan plan--featured reveal" data-delay="80">
+            <div class="plan__tag">Most popular</div>
+            <div class="plan__head">
+              <h3>Pro</h3>
+              <p>For growing teams that live in their data.</p>
+            </div>
+            <div class="plan__price"><span>$19</span><em>/ user / month</em></div>
+            <ul class="plan__list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited dashboards</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>10s real-time sync</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Custom domains</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Password-protected shares</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li>
+            </ul>
+            <a href="#cta" class="btn btn--primary btn--block">Start Pro trial</a>
+          </div>
+
+          <div class="plan reveal" data-delay="160">
+            <div class="plan__head">
+              <h3>Enterprise</h3>
+              <p>For orgs with compliance, SSO and scale.</p>
+            </div>
+            <div class="plan__price"><span>Custom</span><em>talk to us</em></div>
+            <ul class="plan__list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Pro</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>SSO (SAML, OIDC)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Audit logs &amp; SOC 2</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Dedicated CSM</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>99.99% SLA</li>
+            </ul>
+            <a href="#cta" class="btn btn--ghost btn--block">Contact sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section section--alt" id="testimonials">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Teams ship faster with SheetBoard.</h2>
+        </div>
+
+        <div class="quotes">
+          <figure class="quote reveal">
+            <blockquote>"We killed a $40K/year BI contract in a weekend. Our weekly ops review is now a single SheetBoard URL. I'm mildly embarrassed at how much time we lost before."</blockquote>
+            <figcaption>
+              <div class="quote__avatar">SL</div>
+              <div><b>Sara Lin</b><span>Head of Ops · Flux</span></div>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal" data-delay="80">
+            <blockquote>"Our sales team updates the sheet. The dashboard updates itself. That's it. That's the product. I love it."</blockquote>
+            <figcaption>
+              <div class="quote__avatar">MA</div>
+              <div><b>Marcus Ade</b><span>VP Sales · Northpeak</span></div>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal" data-delay="160">
+            <blockquote>"I'm a designer. I shipped a client-facing dashboard on Tuesday. Shipped three more on Wednesday. This thing is dangerous."</blockquote>
+            <figcaption>
+              <div class="quote__avatar">KR</div>
+              <div><b>Kiran R.</b><span>Founder · Tangent Studio</span></div>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal" data-delay="240">
+            <blockquote>"The auto-formatting alone is worth it. Finally — someone understood that '1024 KB' and '1 MB' should be the same damn row."</blockquote>
+            <figcaption>
+              <div class="quote__avatar">JN</div>
+              <div><b>Jen Nakamura</b><span>Staff Eng · Quadrant</span></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Answers to the usual questions.</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary>Do I need to install anything?<span class="faq__chev"></span></summary>
+            <p>No. SheetBoard is fully hosted. Sign in, paste a Google Sheet link, and publish.</p>
+          </details>
+          <details>
+            <summary>How does the live sync work?<span class="faq__chev"></span></summary>
+            <p>We poll your sheet through an edge-cached proxy every 10s and diff the payload. Only the changed cells re-render — no page reloads.</p>
+          </details>
+          <details>
+            <summary>Does my sheet need to be public?<span class="faq__chev"></span></summary>
+            <p>On the Free plan, yes — "Anyone with the link can view". Pro supports OAuth-authenticated private sheets.</p>
+          </details>
+          <details>
+            <summary>Can I password-protect a dashboard?<span class="faq__chev"></span></summary>
+            <p>Yes, on Pro and Enterprise. You can also restrict by IP range or add SSO on Enterprise.</p>
+          </details>
+          <details>
+            <summary>What happens to my data?<span class="faq__chev"></span></summary>
+            <p>We only read the sheet you share. Data is cached in memory for ~10s, never written to disk beyond our audit log. See our SOC 2 report for details.</p>
+          </details>
+          <details>
+            <summary>Can I cancel anytime?<span class="faq__chev"></span></summary>
+            <p>Yes. One-click cancel, prorated refund for the unused portion of the month. No sales calls required.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="cta">
+      <div class="container cta__inner">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <div class="reveal">
+          <h2>Publish your first dashboard in the next 60 seconds.</h2>
+          <p>No credit card. No onboarding call. Just paste a link.</p>
+          <form class="cta__form" onsubmit="event.preventDefault(); alert('Thanks — we\'ll be in touch at ' + this.email.value);">
+            <input type="email" name="email" placeholder="you@company.com" required />
+            <button class="btn btn--primary btn--lg" type="submit">
+              Start Free
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+          <div class="cta__footnote">14-day Pro trial · cancel in one click · no credit card</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__mark-bar"></span>
+            <span class="brand__mark-bar"></span>
+            <span class="brand__mark-bar"></span>
+          </span>
+          <span class="brand__name">SheetBoard</span>
+        </a>
+        <p>The shortest path from a spreadsheet to a shareable dashboard.</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.8c-.7.3-1.5.5-2.4.6.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-1.5-1.6-4-1.7-5.7-.2-1 .9-1.5 2.3-1.2 3.7C8 8.4 4.8 6.7 2.6 4 1.5 5.8 2 8 3.7 9.1c-.7 0-1.3-.2-1.9-.5 0 1.9 1.3 3.5 3.1 3.9-.6.2-1.2.2-1.8.1.5 1.6 2 2.7 3.7 2.7-1.6 1.3-3.7 1.9-5.8 1.6 2 1.3 4.4 2 6.7 2 8.1 0 12.5-6.7 12.5-12.5v-.6c.8-.6 1.5-1.4 2.1-2.3z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11.02 5 2.5 2.5 0 01-.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.9-2 3.9-2 4.1 0 4.9 2.7 4.9 6.2V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__cols">
+        <div>
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#demo">Live demo</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Press</a>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <a href="#">Docs</a>
+          <a href="#">Changelog</a>
+          <a href="#">Status</a>
+          <a href="#">Security</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">DPA</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>&copy; <span id="year"></span> SheetBoard. All rights reserved.</span>
+      <span>Made for teams that ship on Mondays.</span>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="to-top" id="toTop" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
